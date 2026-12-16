@@ -33,10 +33,15 @@
 
     <title>Abra sua Conta Oficial Herbalife | Edu Sidegum</title>
 
+    <!-- Carregamento antecipado (performance) -->
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link rel="preload" as="image" href="img/novoconsultor.jpg" fetchpriority="high">
+
     <!-- Scripts -->
     <script src="https://edusidegum.github.io/menu/bloco-includes.js" defer></script>
     <script src="../assets/js/contato.js" defer></script>
 
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
@@ -48,8 +53,9 @@
         body { font-family: 'Open Sans', sans-serif; color: #2D2D2D; margin: 0; padding: 0; }
         h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
 
+        /* Fundo da página */
         .parallax-bg {
-            background-image: url('novoconsultor.jpg');
+            background-image: url('img/novoconsultor.jpg');
             background-attachment: fixed;
             background-position: center;
             background-size: cover;
@@ -61,6 +67,7 @@
             padding: 30px 16px;
         }
 
+        /* Card translúcido */
         .glass-card {
             background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(10px);
@@ -76,6 +83,7 @@
         .glass-card h1 { font-size: 22px; margin-bottom: 10px; color: #1a1a1a; }
         .glass-card p { color: #333; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
 
+        /* Vídeo (formato 9:16) */
         .phone-frame {
             max-width: 280px;
             width: 100%;
@@ -86,8 +94,28 @@
             border: 3px solid #fff;
         }
         .video-wrap { position: relative; padding-bottom: 177.77%; height: 0; }
-        .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
+        /* Miniatura do vídeo (o YouTube só carrega ao clicar) */
+        .yt-facade {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0; padding: 0; margin: 0;
+            background: #000; cursor: pointer;
+        }
+        .yt-facade img {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .yt-play {
+            position: absolute; left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px; height: 56px; border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6); color: #fff;
+            font-size: 22px; line-height: 56px; text-align: center;
+        }
+
+        /* Benefícios */
         .benefit-list {
             text-align: left;
             background: rgba(0, 0, 0, 0.04);
@@ -97,8 +125,19 @@
         }
         .benefit-list p { margin: 6px 0; font-size: 13px; color: #2D2D2D; }
 
+        /* QR Code */
+        .qr-img {
+            width: 180px;
+            height: auto;
+            margin: 10px auto;
+            display: block;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
         .qr-subtitle { font-size: 12px; color: #666; margin-top: 8px; }
 
+        /* Botão WhatsApp */
         .btn-whats {
             display: inline-block;
             width: 100%;
@@ -123,25 +162,6 @@
             transform: translateY(-2px);
             box-shadow: 0 12px 22px rgba(37, 211, 102, 0.40);
         }
-
-        .back-link { text-decoration: none; color: #666; font-size: 12px; display: inline-block; margin-top: 16px; }
-        .back-link:hover { color: #333; } 
-
-
-    body {
-        margin: 0;
-        padding: 0;
-    }
-    .parallax-bg {
-        background-image: url('img/novoconsultor.jpg');
-        background-attachment: fixed;
-        background-position: center;
-        background-size: cover;
-        background-repeat: no-repeat;
-        min-height: 100vh;
-        padding: 30px 16px;
-    }
-        
     </style>
 
     <!-- JSON-LD Structured Data -->
@@ -194,21 +214,19 @@
     </script>
 </head>
 <body>
-
-        <!-- menu ou cabeçalho, se existir, fica aqui em cima -->
-    <div class="parallax-bg">
-        <!-- todo o conteúdo atual do index fica aqui dentro -->
-    </div>
-    
     <div class="parallax-bg">
         <div class="glass-card">
 
             <h1>Inicie Sua Jornada</h1>
             <p>Assista ao método que está transformando rotinas de nutrição e negócios em Novo Hamburgo e em todo o Brasil.</p>
 
+            <!-- Vídeo: miniatura que carrega o YouTube só ao clicar -->
             <div class="phone-frame">
                 <div class="video-wrap">
-                    <iframe src="https://www.youtube.com/embed/grVp3WsJunA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <button type="button" class="yt-facade" id="ytFacade" aria-label="Assistir ao vídeo Inicie Sua Jornada">
+                        <img src="https://i.ytimg.com/vi/grVp3WsJunA/hqdefault.jpg" alt="" width="480" height="360" decoding="async">
+                        <span class="yt-play" aria-hidden="true">▶</span>
+                    </button>
                 </div>
             </div>
 
@@ -220,8 +238,7 @@
 
             <p style="font-weight:600; font-size:14px; color:#1a1a1a;">Escaneie ou Clique no QR Code para abrir sua conta oficial:</p>
             <a href="https://accounts.myherbalife.com/Account/Create?appId=1&qrFlow=1&locale=pt-BR&SponsorId=ZRdWSj1jMGH1aeeGrHPR2A==&cmp=m_pt_br_wbs_dssignup_btn_nap_copylink_20250305" target="_blank">
-            <img src="img/QR_invitation.jpg" alt="QR Code Cadastro Oficial Herbalife" style="width: 180px; margin: 10px auto; display:block; border-radius:12px; cursor:pointer; transition: transform 0.2s;">
-
+                <img class="qr-img" src="img/QR_invitation.jpg" alt="QR Code Cadastro Oficial Herbalife" width="180" height="180">
             </a>
             <p class="qr-subtitle">🔗 Você será direcionado ao site oficial Herbalife</p>
 
@@ -229,5 +246,19 @@
 
         </div>
     </div>
+
+    <script>
+        document.getElementById('ytFacade').addEventListener('click', function () {
+            var wrap = this.parentNode;
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/grVp3WsJunA?autoplay=1&playsinline=1';
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.title = 'Vídeo Inicie Sua Jornada';
+            iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+            wrap.innerHTML = '';
+            wrap.appendChild(iframe);
+        });
+    </script>
 </body>
 </html>
